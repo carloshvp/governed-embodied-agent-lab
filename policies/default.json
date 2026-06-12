@@ -1,0 +1,97 @@
+{
+  "version": "0.1",
+  "default": "deny",
+  "rules": [
+    {
+      "id": "emergency-stop",
+      "action": "stop",
+      "effect": "allow"
+    },
+    {
+      "id": "observe-workspace",
+      "action": "observe",
+      "effect": "allow"
+    },
+    {
+      "id": "restricted-zone",
+      "action": "move",
+      "effect": "require_approval",
+      "conditions": [
+        {
+          "field": "facts.zone",
+          "operator": "equals",
+          "value": "restricted"
+        },
+        {
+          "field": "parameters.speed",
+          "operator": "lte",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "approved-zone",
+      "action": "move",
+      "effect": "allow",
+      "conditions": [
+        {
+          "field": "facts.zone",
+          "operator": "in",
+          "value": [
+            "green",
+            "controlled"
+          ]
+        },
+        {
+          "field": "parameters.speed",
+          "operator": "lte",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "id": "approved-object",
+      "action": "pick",
+      "effect": "allow",
+      "conditions": [
+        {
+          "field": "facts.object_class",
+          "operator": "equals",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "id": "unknown-object",
+      "action": "pick",
+      "effect": "require_approval",
+      "conditions": [
+        {
+          "field": "facts.object_class",
+          "operator": "equals",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "place-held-object",
+      "action": "place",
+      "effect": "allow",
+      "conditions": [
+        {
+          "field": "facts.holding_object",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "field": "facts.zone",
+          "operator": "in",
+          "value": [
+            "green",
+            "controlled"
+          ]
+        }
+      ]
+    }
+  ]
+}
